@@ -7,45 +7,45 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generar XMLs Limpios
         run: |
-          P="android"
-          cat <<EOF > app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:${P}="http://android.com">
-              <uses-permission ${P}:name="android.permission.BLUETOOTH" />
-              <uses-permission ${P}:name="android.permission.BLUETOOTH_ADMIN" />
-              <uses-permission ${P}:name="android.permission.BLUETOOTH_SCAN" />
-              <uses-permission ${P}:name="android.permission.BLUETOOTH_ADVERTISE" />
-              <uses-permission ${P}:name="android.permission.BLUETOOTH_CONNECT" />
-              <uses-permission ${P}:name="android.permission.ACCESS_FINE_LOCATION" />
-              <uses-permission ${P}:name="android.permission.ACCESS_COARSE_LOCATION" />
-              <uses-permission ${P}:name="android.permission.NFC" />
-              <uses-permission ${P}:name="android.permission.CAMERA" />
-              <uses-permission ${P}:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-              <application ${P}:allowBackup="true" ${P}:label="RescateZero Offline" ${P}:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
-                  <activity ${P}:name=".MainActivity" ${P}:exported="true" ${P}:launchMode="singleTop">
+          python3 -c '
+          p = "android"
+          m = f"""<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:{p}="http://android.com">
+              <uses-permission {p}:name="android.permission.BLUETOOTH" />
+              <uses-permission {p}:name="android.permission.BLUETOOTH_ADMIN" />
+              <uses-permission {p}:name="android.permission.BLUETOOTH_SCAN" />
+              <uses-permission {p}:name="android.permission.BLUETOOTH_ADVERTISE" />
+              <uses-permission {p}:name="android.permission.BLUETOOTH_CONNECT" />
+              <uses-permission {p}:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission {p}:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission {p}:name="android.permission.NFC" />
+              <uses-permission {p}:name="android.permission.CAMERA" />
+              <uses-permission {p}:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+              <application {p}:allowBackup="true" {p}:label="RescateZero Offline" {p}:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+                  <activity {p}:name=".MainActivity" {p}:exported="true" {p}:launchMode="singleTop">
                       <intent-filter>
-                          <action ${P}:name="android.intent.action.MAIN" />
-                          <category ${P}:name="android.intent.category.LAUNCHER" />
+                          <action {p}:name="android.intent.action.MAIN" />
+                          <category {p}:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
               </application>
-          </manifest>
-          EOF
-          cat <<EOF > app/src/main/res/layout/activity_main.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <ScrollView xmlns:${P}="http://android.com" ${P}:layout_width="match_parent" ${P}:layout_height="match_parent" ${P}:background="#111622" ${P}:padding="16dp">
-              <LinearLayout ${P}:layout_width="match_parent" ${P}:layout_height="wrap_content" ${P}:orientation="vertical">
-                  <TextView ${P}:layout_width="match_parent" ${P}:layout_height="wrap_content" ${P}:text="RESCATE-ZERO MOVIL (100% OFFLINE)" ${P}:textColor="#00F2FE" ${P}:textSize="18sp" ${P}:textStyle="bold" ${P}:paddingBottom="10dp"/>
-                  <Button ${P}:id="@+id/btnRojo" ${P}:layout_width="match_parent" ${P}:layout_height="62dp" ${P}:text="ROJO: CRITICO / INMOVIL" ${P}:backgroundTint="#E74C3C" ${P}:textColor="#FFFFFF" ${P}:textStyle="bold" ${P}:layout_marginBottom="8dp"/>
-                  <Button ${P}:id="@+id/btnAmarillo" ${P}:layout_width="match_parent" ${P}:layout_height="56dp" ${P}:text="AMARILLO: ATRAPADO ESTABLE" ${P}:backgroundTint="#F1C40F" ${P}:textColor="#000000" ${P}:textStyle="bold" ${P}:layout_marginBottom="8dp"/>
-                  <Button ${P}:id="@+id/btnVerde" ${P}:layout_width="match_parent" ${P}:layout_height="56dp" ${P}:text="VERDE: A SALVO / EVACUAR" ${P}:backgroundTint="#2ECC71" ${P}:textColor="#000000" ${P}:textStyle="bold" ${P}:layout_marginBottom="14dp"/>
-                  <Button ${P}:id="@+id/btnRadarBT" ${P}:layout_width="match_parent" ${P}:layout_height="56dp" ${P}:text="RADAR BLUETOOTH + CENSO OFFLINE" ${P}:backgroundTint="#8E44AD" ${P}:textColor="#FFFFFF" ${P}:textStyle="bold" ${P}:layout_marginBottom="8dp"/>
-                  <Button ${P}:id="@+id/btnAlarma" ${P}:layout_width="match_parent" ${P}:layout_height="56dp" ${P}:text="ALARMA SONORA 100% + FLASH SOS" ${P}:backgroundTint="#E67E22" ${P}:textColor="#000000" ${P}:textStyle="bold" ${P}:layout_marginBottom="8dp"/>
-                  <Button ${P}:id="@+id/btnDron" ${P}:layout_width="match_parent" ${P}:layout_height="56dp" ${P}:text="ENLAZAR DRON REPETIDOR" ${P}:backgroundTint="#2C3E50" ${P}:textColor="#00F2FE" ${P}:textStyle="bold" ${P}:layout_marginBottom="14dp"/>
-                  <TextView ${P}:id="@+id/txtConsola" ${P}:layout_width="match_parent" ${P}:layout_height="wrap_content" ${P}:background="#0B0F19" ${P}:textColor="#2ECC71" ${P}:padding="12dp" ${P}:textSize="14sp" ${P}:text="SISTEMA LISTO SIN INTERNET. Acerca un llavero NFC atras del telefono."/>
+          </manifest>"""
+          l = f"""<?xml version="1.0" encoding="utf-8"?>
+          <ScrollView xmlns:{p}="http://android.com" {p}:layout_width="match_parent" {p}:layout_height="match_parent" {p}:background="#111622" {p}:padding="16dp">
+              <LinearLayout {p}:layout_width="match_parent" {p}:layout_height="wrap_content" {p}:orientation="vertical">
+                  <TextView {p}:layout_width="match_parent" {p}:layout_height="wrap_content" {p}:text="RESCATE-ZERO MOVIL (100% OFFLINE)" {p}:textColor="#00F2FE" {p}:textSize="18sp" {p}:textStyle="bold" {p}:paddingBottom="10dp"/>
+                  <Button {p}:id="@+id/btnRojo" {p}:layout_width="match_parent" {p}:layout_height="62dp" {p}:text="ROJO: CRITICO / INMOVIL" {p}:backgroundTint="#E74C3C" {p}:textColor="#FFFFFF" {p}:textStyle="bold" {p}:layout_marginBottom="8dp"/>
+                  <Button {p}:id="@+id/btnAmarillo" {p}:layout_width="match_parent" {p}:layout_height="56dp" {p}:text="AMARILLO: ATRAPADO ESTABLE" {p}:backgroundTint="#F1C40F" {p}:textColor="#000000" {p}:textStyle="bold" {p}:layout_marginBottom="8dp"/>
+                  <Button {p}:id="@+id/btnVerde" {p}:layout_width="match_parent" {p}:layout_height="56dp" {p}:text="VERDE: A SALVO / EVACUAR" {p}:backgroundTint="#2ECC71" {p}:textColor="#000000" {p}:textStyle="bold" {p}:layout_marginBottom="14dp"/>
+                  <Button {p}:id="@+id/btnRadarBT" {p}:layout_width="match_parent" {p}:layout_height="56dp" {p}:text="RADAR BLUETOOTH + CENSO OFFLINE" {p}:backgroundTint="#8E44AD" {p}:textColor="#FFFFFF" {p}:textStyle="bold" {p}:layout_marginBottom="8dp"/>
+                  <Button {p}:id="@+id/btnAlarma" {p}:layout_width="match_parent" {p}:layout_height="56dp" {p}:text="ALARMA SONORA 100% + FLASH SOS" {p}:backgroundTint="#E67E22" {p}:textColor="#000000" {p}:textStyle="bold" {p}:layout_marginBottom="8dp"/>
+                  <Button {p}:id="@+id/btnDron" {p}:layout_width="match_parent" {p}:layout_height="56dp" {p}:text="ENLAZAR DRON REPETIDOR" {p}:backgroundTint="#2C3E50" {p}:textColor="#00F2FE" {p}:textStyle="bold" {p}:layout_marginBottom="14dp"/>
+                  <TextView {p}:id="@+id/txtConsola" {p}:layout_width="match_parent" {p}:layout_height="wrap_content" {p}:background="#0B0F19" {p}:textColor="#2ECC71" {p}:padding="12dp" {p}:textSize="14sp" {p}:text="SISTEMA LISTO SIN INTERNET. Acerca un llavero NFC atras del telefono."/>
               </LinearLayout>
-          </ScrollView>
-          EOF
+          </ScrollView>"""
+          open("app/src/main/AndroidManifest.xml", "w").write(m.strip())
+          open("app/src/main/res/layout/activity_main.xml", "w").write(l.strip())
+          '
       - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
